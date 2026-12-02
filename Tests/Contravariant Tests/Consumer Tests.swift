@@ -1,4 +1,4 @@
-import Contravariant_Macro
+import Contravariant
 import Testing
 
 @Contravariant

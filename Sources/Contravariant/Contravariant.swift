@@ -1,6 +1,6 @@
 @attached(member, names: arbitrary)
 public macro Contravariant() =
     #externalMacro(
-        module: "Contravariant_Macro_Plugin",
+        module: "Contravariant_Macro",
         type: "Macro"
     )

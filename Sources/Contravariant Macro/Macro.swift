@@ -1,4 +1,3 @@
-import Contravariant_Macro_Core
 public import SwiftSyntax
 public import SwiftSyntaxMacros
 

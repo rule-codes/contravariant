@@ -7,37 +7,30 @@ let package = Package(
     name: "contravariant",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
-        .library(name: "Contravariant Macro", targets: ["Contravariant Macro"])
+        .library(name: "Contravariant", targets: ["Contravariant"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
         .package(url: "https://github.com/swiftlang/swift-syntax.git", "604.0.0"..<"605.0.0"),
     ],
     targets: [
-        .target(
-            name: "Contravariant Macro Core",
+        .macro(
+            name: "Contravariant Macro",
             dependencies: [
                 .product(name: "Type Algebra Syntax", package: "algebra"),
-                .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxBuilder", package: "swift-syntax"),
-            ]
-        ),
-        .macro(
-            name: "Contravariant Macro Plugin",
-            dependencies: [
-                .target(name: "Contravariant Macro Core"),
                 .product(name: "SwiftCompilerPlugin", package: "swift-syntax"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
             ]
         ),
         .target(
-            name: "Contravariant Macro",
-            dependencies: [.target(name: "Contravariant Macro Plugin")]
+            name: "Contravariant",
+            dependencies: [.target(name: "Contravariant Macro")]
         ),
         .testTarget(
-            name: "Contravariant Macro Tests",
-            dependencies: [.target(name: "Contravariant Macro")]
+            name: "Contravariant Tests",
+            dependencies: [.target(name: "Contravariant")]
         ),
     ],
     swiftLanguageModes: [.v6]
