@@ -9,7 +9,7 @@ extension Macro {
         providingMembersOf declaration: some DeclGroupSyntax,
         conformingTo _: [TypeSyntax],
         in _: some MacroExpansionContext
-    ) throws -> [DeclSyntax] {
+    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
         guard let declaration = declaration.as(StructDeclSyntax.self) else {
             throw MacroExpansionErrorMessage(
                 "@Contravariant applies to a generic struct declaration only."
