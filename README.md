@@ -1,6 +1,6 @@
 # contravariant
 
-Use this package when you have a generic struct that consumes its type parameter, such as a predicate, an observer or a formatter written as stored closures, and you want a derived `contramap` that adapts it to a new input type by pre-composing a transformation. Start from the `@Contravariant` macro. When the struct produces its parameter instead of consuming it, use the covariant macros in swift-functor; when the parameter both enters and leaves, use swift-profunctor or the invariant macro in swift-functor.
+Use this package when you have a generic struct that consumes its type parameter, such as a predicate, an observer or a formatter written as stored closures, and you want a derived `contramap` that adapts it to a new input type by pre-composing a transformation. Start from the `@Contravariant` macro. When the struct produces its parameter instead of consuming it, use the covariant macros in functor; when the parameter both enters and leaves, use profunctor or the invariant macro in functor.
 
 ## Laws
 
