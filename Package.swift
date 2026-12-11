@@ -30,7 +30,14 @@ let package = Package(
         ),
         .testTarget(
             name: "Contravariant Tests",
-            dependencies: [.target(name: "Contravariant")]
+            dependencies: [
+                .target(name: "Contravariant"),
+                .target(name: "Contravariant Macro"),
+                .product(name: "SwiftParser", package: "swift-syntax"),
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacroExpansion", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
