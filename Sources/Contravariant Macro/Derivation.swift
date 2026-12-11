@@ -3,7 +3,7 @@ public import SwiftSyntax
 import SwiftSyntaxBuilder
 import SwiftSyntaxMacros
 
-public enum Derivation {}
+@frozen public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
