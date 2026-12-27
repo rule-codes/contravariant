@@ -1,34 +1,21 @@
 import Algebra_Shape_Syntax
 public import SwiftSyntax
 import SwiftSyntaxBuilder
-import SwiftSyntaxMacros
 
 public enum Derivation {}
 
 extension Derivation {
     public static func expansion(of declaration: some DeclGroupSyntax) -> [DeclSyntax] {
-        do throws(MacroExpansionErrorMessage) {
-            return try members(of: declaration)
-        } catch {
-            return [
-                DeclSyntax(
-                    stringLiteral: "#error(\(String(reflecting: error.message)))"
-                )
-            ]
-        }
-    }
-
-    private static func members(
-        of declaration: some DeclGroupSyntax
-    ) throws(MacroExpansionErrorMessage) -> [DeclSyntax] {
-        do {
+        do throws(Algebra.Shape.Failure) {
             return try Algebra.Shape.Syntax.Mapping.members(
                 of: declaration,
                 method: "contramap",
                 parameters: [.init("Mapped", backward: "transform")]
             )
         } catch {
-            throw MacroExpansionErrorMessage("@Contravariant " + String(describing: error))
+            return [parsed("#error(\(String(reflecting: "@Contravariant " + String(describing: error))))")]
         }
     }
+
+    private static func parsed(_ source: String) -> DeclSyntax { DeclSyntax(stringLiteral: source) }
 }
